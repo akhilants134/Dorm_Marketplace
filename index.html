@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dorm Marketplace - Capstone MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Kalvium Capstone - Milestone 2</p>
+        <h1>Dorm Marketplace</h1>
+        <p class="subcopy">
+          List dorm items, claim fast, handle messy reality.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <h2>Identity</h2>
+        <div class="row two-col">
+          <label>
+            Active student name
+            <input id="activeUser" type="text" placeholder="e.g. Riya" maxlength="40" />
+          </label>
+          <label>
+            Role
+            <select id="activeRole">
+              <option value="buyer">Buyer</option>
+              <option value="seller">Seller</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel create-listing">
+        <h2>Create Listing</h2>
+        <form id="listingForm" class="stack">
+          <div class="row two-col">
+            <label>
+              Item Title
+              <input name="title" type="text" maxlength="80" required placeholder="Used Calculus Textbook" />
+            </label>
+            <label>
+              Category
+              <input name="category" type="text" maxlength="40" required placeholder="Books" />
+            </label>
+          </div>
+
+          <div class="row two-col">
+            <label>
+              Pickup Spot
+              <input name="pickupSpot" type="text" maxlength="60" required placeholder="Dorm A Lobby" />
+            </label>
+            <label>
+              Display Price
+              <input name="price" type="number" min="0" step="1" placeholder="Leave empty if free" />
+            </label>
+          </div>
+
+          <button class="btn primary" type="submit">Add Listing</button>
+        </form>
+      </section>
+
+      <section class="panel scenario-lab">
+        <h2>Scenario Lab</h2>
+        <p>Scenario 1: Run a collision test to simulate two simultaneous claims on the first available item.</p>
+        <button id="runCollision" class="btn">Run Concurrency Collision Test</button>
+        <p id="collisionResult" class="mono"></p>
+      </section>
+
+      <section class="panel marketplace">
+        <div class="panel-title">
+          <h2>Listings</h2>
+          <div class="legend mono">
+            <span class="pill available">Available</span>
+            <span class="pill claimed">Claimed</span>
+            <span class="pill sold">Sold</span>
+            <span class="pill removed">Removed</span>
+          </div>
+        </div>
+        <div id="itemsGrid" class="grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Activity Feed</h2>
+        <ul id="activityFeed" class="feed"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
